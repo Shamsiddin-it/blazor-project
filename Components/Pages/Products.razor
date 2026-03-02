@@ -1,0 +1,189 @@
+@page "/products"
+@rendermode InteractiveServer
+
+<div class="products-shell">
+    <section class="products-card">
+        <header class="products-header">
+            <div>
+                <h3>Products</h3>
+                <p>Organize your list with quick add and delete actions.</p>
+            </div>
+            <span class="product-count">@products.Count item(s)</span>
+        </header>
+
+        <div class="add-row">
+            <InputText class="form-control product-input" @bind-Value="name" placeholder="Enter product name..." />
+            <button class="btn btn-primary add-btn" type="button" @onclick="AddProduct" disabled="@string.IsNullOrWhiteSpace(name)">
+                Add Product
+            </button>
+        </div>
+
+        @if (products.Count == 0)
+        {
+            <div class="empty-state">No products yet. Add your first one above.</div>
+        }
+        else
+        {
+            <ul class="products-list">
+                @foreach (var item in products)
+                {
+                    <li class="product-item">
+                        <span>@item</span>
+                        <button class="btn btn-outline-danger btn-sm" type="button" @onclick="() => Delete(item)">Delete</button>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</div>
+
+@code {
+    private List<string> products = new() { "apple", "banana", "cherry" };
+    private string name = string.Empty;
+
+    void AddProduct()
+    {
+        var value = name.Trim();
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
+
+        products.Add(value);
+        name = string.Empty;
+    }
+
+    void Delete(string item)
+    {
+        products.Remove(item);
+    }
+}
+
+<style>
+    .products-shell {
+        min-height: calc(100vh - 130px);
+        padding: 1.5rem 0;
+        background: linear-gradient(145deg, #f6fbff 0%, #eef4ff 45%, #fffaf4 100%);
+    }
+
+    .products-card {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        padding: 1.5rem;
+        box-shadow: 0 14px 40px rgba(26, 46, 84, 0.08);
+    }
+
+    .products-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .products-header h3 {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #17213a;
+        letter-spacing: 0.2px;
+    }
+
+    .products-header p {
+        margin: 0.35rem 0 0 0;
+        color: #5d6b82;
+        font-size: 0.95rem;
+    }
+
+    .product-count {
+        background: #eff4ff;
+        color: #2d4e97;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .add-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .product-input {
+        border-radius: 12px;
+        border: 1px solid #d7deea;
+        height: 44px;
+    }
+
+    .product-input:focus {
+        border-color: #5f84e2;
+        box-shadow: 0 0 0 0.2rem rgba(95, 132, 226, 0.18);
+    }
+
+    .add-btn {
+        border-radius: 12px;
+        padding: 0 1rem;
+        font-weight: 600;
+    }
+
+    .products-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.65rem;
+    }
+
+    .product-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0.85rem;
+        border: 1px solid #e3eaf6;
+        border-radius: 12px;
+        background: #fbfcff;
+    }
+
+    .product-item span {
+        font-weight: 500;
+        color: #1f2d4d;
+        word-break: break-word;
+        padding-right: 1rem;
+    }
+
+    .empty-state {
+        border: 1px dashed #cad6ea;
+        border-radius: 12px;
+        padding: 1rem;
+        text-align: center;
+        color: #6a7890;
+        background: #f8fbff;
+    }
+
+    @@media (max-width: 600px) {
+        .products-card {
+            border-radius: 14px;
+            padding: 1rem;
+        }
+
+        .products-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .add-row {
+            grid-template-columns: 1fr;
+        }
+
+        .add-btn {
+            width: 100%;
+            height: 42px;
+        }
+    }
+</style>
